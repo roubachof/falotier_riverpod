@@ -20,27 +20,53 @@ handleCommandError(
   );
 }
 
+/// Exécute une commande async avec gestion d'erreur centralisée.
+///
+/// [onLoadingStart] / [onLoadingEnd] laissent le widget piloter son feedback
+/// (spinner local, overlay, animation). L'erreur remonte via
+/// [handleCommandError] → SnackBar, si le [context] est encore monté.
+/// [onLoadingEnd] est appelé avant [onSuccess], dont les erreurs ne sont pas
+/// confondues avec celles de l'action.
+Future<void> runCommand({
+  required BuildContext context,
+  required Future Function() action,
+  FutureOr Function()? onSuccess,
+  void Function()? onLoadingStart,
+  void Function()? onLoadingEnd,
+}) async {
+  onLoadingStart?.call();
+  try {
+    await action();
+  } catch (e, t) {
+    onLoadingEnd?.call();
+    if (context.mounted) {
+      handleCommandError(context, e, t);
+    } else {
+      _log.e('Error while executing command', error: e, stackTrace: t);
+    }
+    return;
+  }
+
+  onLoadingEnd?.call();
+  if (onSuccess != null && context.mounted) await onSuccess();
+}
+
 handleAsyncCommand({
   required BuildContext context,
   required Future Function() future,
   FutureOr Function()? onSuccess,
   bool showOverlay = false,
-}) async {
-  try {
-    if (showOverlay) {
-      OverlayControllerWidget.of(context)?.setOverlayVisible(true);
-    }
-    await future();
-    if (onSuccess != null) {
-      await onSuccess();
-    }
-  } catch (e, t) {
-    handleCommandError(context, e, t);
-  } finally {
-    if (showOverlay) {
-      OverlayControllerWidget.of(context)?.setOverlayVisible(false);
-    }
-  }
+}) {
+  // Resolved before the await: the context may be gone when the command ends.
+  final overlay = showOverlay ? OverlayControllerWidget.of(context) : null;
+
+  return runCommand(
+    context: context,
+    action: future,
+    onSuccess: onSuccess,
+    onLoadingStart: () => overlay?.setOverlayVisible(true),
+    onLoadingEnd: () => overlay?.setOverlayVisible(false),
+  );
 }
 
 String _errorToString(Object error) {

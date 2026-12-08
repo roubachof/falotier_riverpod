@@ -42,17 +42,16 @@ class _IconButtonCommandState extends State<IconButtonCommand> {
   }
 
   Future _internalOnPressed(BuildContext context) async {
-    try {
-      setState(() {
-        _isLoading = true;
-      });
-      await widget.onPressed();
-    } catch (error, stackTrace) {
-      handleCommandError(context, error, stackTrace);
-    } finally {
-      setState(() {
-        _isLoading = false;
-      });
-    }
+    if (_isLoading) return;
+
+    await runCommand(
+      context: context,
+      action: widget.onPressed,
+      onLoadingStart: () => setState(() => _isLoading = true),
+      // The tile may be removed from the tree once the action succeeds.
+      onLoadingEnd: () {
+        if (mounted) setState(() => _isLoading = false);
+      },
+    );
   }
 }
