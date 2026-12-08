@@ -12,7 +12,7 @@ This is the Falotier's series:
 6. `Item details update` use case study
 7. Design implementation
 
-[GitHub - roubachof/falotier: source code for this series](https://github.com/roubachof/falotier)
+[GitHub - roubachof/falotier_riverpod: source code for this series](https://github.com/roubachof/falotier_riverpod/tree/blog-riverpod2)
 
 Adding and removing items from a list sounds like the easiest thing in an app.
 

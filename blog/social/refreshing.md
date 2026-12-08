@@ -82,7 +82,7 @@ For refresh errors specifically, the widget keeps showing the old data while a S
 
 Full write-up with state-transition diagram and the `RefreshIndicator` call site: https://sharpnado.com/refreshing-riverpod/
 
-Source: https://github.com/roubachof/falotier
+Source: https://github.com/roubachof/falotier_riverpod/tree/blog-riverpod2
 
 ---
 

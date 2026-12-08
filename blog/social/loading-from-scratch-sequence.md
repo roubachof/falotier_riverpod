@@ -65,7 +65,7 @@ Full write-up with the cascade diagram + code (it's the latest in my falotier Ri
 
 https://sharpnado.com/loading-from-scratch-sequence/
 
-Source code: https://github.com/roubachof/falotier
+Source code: https://github.com/roubachof/falotier_riverpod/tree/blog-riverpod2
 
 Curious how others here handle multi-step cold-start loading — do you nest, build a state machine, or use a similar composition helper?
 

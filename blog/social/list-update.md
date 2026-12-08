@@ -87,7 +87,7 @@ Full write-up (it's the latest in my falotier Riverpod series):
 
 https://sharpnado.com/list-update-riverpod/
 
-Source code: https://github.com/roubachof/falotier
+Source code: https://github.com/roubachof/falotier_riverpod/tree/blog-riverpod2
 
 How do you handle this in your apps? Still doing manual sync, or have you moved to a normalized store?
 

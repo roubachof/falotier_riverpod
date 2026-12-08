@@ -90,7 +90,7 @@ Full write-up (the last post in my falotier Riverpod series — item details upd
 
 https://sharpnado.com/item-details-update-riverpod/
 
-Source code: https://github.com/roubachof/falotier
+Source code: https://github.com/roubachof/falotier_riverpod/tree/blog-riverpod2
 
 Genuinely curious — for those using optimistic updates, what's the use case where the animation (or overlay) doesn't already cover the perceived latency? Considering whether there are scenarios I'm not thinking of.
 
